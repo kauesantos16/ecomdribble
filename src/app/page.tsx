@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import GalleryClient from "@/components/GalleryClient";
-import Header from "@/components/Header";
+import Header from "@/components/HeaderServer";
 import type { Project } from "@/types/project";
 
 export default async function HomePage() {
@@ -15,7 +15,7 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-[#f8f8f8]">
       <Header />
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <main className="px-6 py-10">
         <GalleryClient projects={projects ?? []} />
       </main>
     </div>

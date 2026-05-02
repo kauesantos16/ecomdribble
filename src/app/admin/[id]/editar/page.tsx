@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
-import Header from "@/components/Header";
+import Header from "@/components/HeaderServer";
 import ProjectForm from "@/components/ProjectForm";
 import { updateProject } from "@/app/admin/actions";
 import type { Project } from "@/types/project";

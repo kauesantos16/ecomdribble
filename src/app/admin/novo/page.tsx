@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import Header from "@/components/HeaderServer";
 import ProjectForm from "@/components/ProjectForm";
 import { createProject } from "@/app/admin/actions";
 

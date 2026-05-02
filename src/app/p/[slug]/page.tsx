@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
-import Header from "@/components/Header";
+import Header from "@/components/HeaderServer";
 import DeviceFrame from "@/components/DeviceFrame";
 import { CATEGORIES, type Project } from "@/types/project";
 

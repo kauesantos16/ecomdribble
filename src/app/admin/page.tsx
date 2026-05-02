@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import Header from "@/components/Header";
+import Header from "@/components/HeaderServer";
 import DeleteButton from "@/components/DeleteButton";
 import { CATEGORIES, type Project } from "@/types/project";
 

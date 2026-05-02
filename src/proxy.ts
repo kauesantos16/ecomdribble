@@ -25,12 +25,12 @@ export default async function proxy(request: NextRequest) {
     }
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
 
-  const isLoginPage = request.nextUrl.pathname === "/login";
-  const isAuthCallback = request.nextUrl.pathname.startsWith("/auth/");
+  const { pathname } = request.nextUrl;
+  const isLoginPage    = pathname === "/login";
+  const isAuthCallback = pathname.startsWith("/auth/");
+  const isAdminRoute   = pathname.startsWith("/admin");
 
   if (!user && !isLoginPage && !isAuthCallback) {
     const url = request.nextUrl.clone();
@@ -39,6 +39,12 @@ export default async function proxy(request: NextRequest) {
   }
 
   if (user && isLoginPage) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    return NextResponse.redirect(url);
+  }
+
+  if (isAdminRoute && user?.email !== process.env.ADMIN_EMAIL) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
